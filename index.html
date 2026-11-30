@@ -613,8 +613,8 @@ h2.group { font-size: 26px; margin: 24px 0 -24px; padding-top: 16px; border-top:
     <thead><tr><th>Param</th><th>Lokasi</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
     <tbody>
       <tr><td><code>nit</code></td><td>path</td><td>string</td><td class="req-yes">Ya</td><td>NIT peserta.</td></tr><tr><td><code>company_id</code></td><td>query</td><td>integer</td><td>–</td><td>Company pemilik NIT yang dicek middleware. Default = company dari kredensial (<code>X-Company-Id</code>); untuk selain API key, query ini menggantikannya (sama seperti endpoint list).</td></tr>
-      <tr><td><code>norm_cia</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma CIA (<code>test_multi_norms</code> dengan <code>type_tag</code> CIA). Filter <code>tests.norm_id</code>: test CIA hanya tampil bila <code>tests.norm_id</code> = id ini (test dengan <code>norm_id</code> kosong ikut dibuang). Test jenis lain tetap tampil.</td></tr>
-      <tr><td><code>norm_logics</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma LOGICS (<code>type_tag</code> LOGICS). Filter <code>tests.norm_id</code>: test LOGICS hanya tampil bila <code>tests.norm_id</code> = id ini (test dengan <code>norm_id</code> kosong ikut dibuang). Test jenis lain tetap tampil.</td></tr>
+      <tr><td><code>norm_cia</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma CIA (<code>test_multi_norms</code> dengan <code>type_tag</code> CIA). Hasil test CIA dihitung ulang memakai norma ini (menggantikan <code>tests.norm_id</code> dan norma default), apa pun norma jadwalnya. Test jenis lain tidak terpengaruh.</td></tr>
+      <tr><td><code>norm_logics</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma LOGICS (<code>type_tag</code> LOGICS). Hasil test LOGICS dihitung ulang memakai norma ini (menggantikan <code>tests.norm_id</code> dan norma default), apa pun norma jadwalnya. Test jenis lain tidak terpengaruh.</td></tr>
     </tbody>
   </table></div>
   <h3>Struktur data</h3>
@@ -1039,14 +1039,15 @@ h2.group { font-size: 26px; margin: 24px 0 -24px; padding-top: 16px; border-top:
     <thead><tr><th>Param</th><th>Lokasi</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
     <tbody>
       <tr><td><code>nit</code></td><td>path</td><td>string</td><td class="req-yes">Ya</td><td>NIT peserta.</td></tr><tr><td><code>company_id</code></td><td>query</td><td>integer</td><td>–</td><td>Company pemilik NIT yang dicek middleware. Default = company dari kredensial (<code>X-Company-Id</code>); untuk selain API key, query ini menggantikannya (sama seperti endpoint list).</td></tr>
-      <tr><td><code>norm_cia</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma CIA (<code>test_multi_norms</code> dengan <code>type_tag</code> CIA). Filter <code>tests.norm_id</code>: test CIA hanya tampil bila <code>tests.norm_id</code> = id ini (test dengan <code>norm_id</code> kosong ikut dibuang). Test jenis lain tetap tampil.</td></tr>
-      <tr><td><code>norm_logics</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma LOGICS (<code>type_tag</code> LOGICS). Filter <code>tests.norm_id</code>: test LOGICS hanya tampil bila <code>tests.norm_id</code> = id ini (test dengan <code>norm_id</code> kosong ikut dibuang). Test jenis lain tetap tampil.</td></tr>
+      <tr><td><code>norm_cia</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma CIA (<code>test_multi_norms</code> dengan <code>type_tag</code> CIA). Hasil test CIA dihitung ulang memakai norma ini (menggantikan <code>tests.norm_id</code> dan norma default), apa pun norma jadwalnya. Test jenis lain tidak terpengaruh.</td></tr>
+      <tr><td><code>norm_logics</code></td><td>query</td><td>integer</td><td>–</td><td>Id norma LOGICS (<code>type_tag</code> LOGICS). Hasil test LOGICS dihitung ulang memakai norma ini (menggantikan <code>tests.norm_id</code> dan norma default), apa pun norma jadwalnya. Test jenis lain tidak terpengaruh.</td></tr>
       <tr><td><code>document_category</code></td><td>query</td><td>enum</td><td>–</td><td><code>test</code> | <code>combine</code> | <code>psikogram</code> | <code>upload</code> | <code>other</code>. Hanya menyaring <code>documents</code>.</td></tr>
       <tr><td><code>type_id</code></td><td>query</td><td>integer</td><td>–</td><td>Jenis tes; hanya menyaring <code>documents</code>.</td></tr>
     </tbody>
   </table></div>
   <h3>Aturan norma</h3>
   <ol>
+    <li><code>norm_cia</code>/<code>norm_logics</code> dari request, untuk test dengan tag itu.</li>
     <li><code>tests.norm_id</code>, bila tidak <code>null</code>/<code>0</code>, normanya masih ada, dan tag-nya cocok.</li>
     <li>Norma default tag tersebut (<code>is_default</code> 1), company sendiri dulu, lalu global (<code>company_id</code> 0).</li>
   </ol>
